@@ -101,7 +101,7 @@
 </script>
 
 <label
-	class="flex w-full items-center justify-between gap-3 text-[14px] font-normal text-[#6f6f6f] leading-[1.1]"
+	class="flex w-full items-center justify-between gap-3 text-[14px] text-[#6f6f6f] leading-[1.1]"
 	class:cursor-pointer={!disabled}
 	class:cursor-not-allowed={disabled}
 	class:opacity-70={disabled}
