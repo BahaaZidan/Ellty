@@ -8,15 +8,24 @@
 		checked?: boolean;
 	};
 
-	let { title = 'All pages', items = [] as ChecklistItem[] } = $props();
-	let masterChecked = $state(false);
+	type ChecklistCardProps = {
+		title?: string;
+		items?: ChecklistItem[];
+		masterChecked?: boolean;
+	};
+
+	let {
+		title = 'All pages',
+		items = [],
+		masterChecked = $bindable(false)
+	}: ChecklistCardProps = $props();
 </script>
 
 <div
 	class="w-[320px] rounded-lg bg-white px-[18px] pt-[18px] pb-3.5 shadow-[0_10px_24px_rgba(0,0,0,0.14)]"
 >
 	<div class="border-b border-[#e5e5e5] pb-3">
-		<Checkbox label={title} checked={masterChecked} />
+		<Checkbox label={title} bind:checked={masterChecked} />
 	</div>
 
 	<div class="divide-y divide-[#e5e5e5]">

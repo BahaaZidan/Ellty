@@ -1,5 +1,21 @@
 <script lang="ts">
-	let { label = 'All pages', checked = $bindable(false), disabled = false } = $props();
+	import type { HTMLInputAttributes } from 'svelte/elements';
+
+	type CheckboxProps = Omit<
+		HTMLInputAttributes,
+		'type' | 'value' | 'checked' | 'disabled' | 'children'
+	> & {
+		label?: string;
+		checked?: boolean;
+		disabled?: boolean;
+	};
+
+	let {
+		label = 'All pages',
+		checked = $bindable(false),
+		disabled = false,
+		...rest
+	}: CheckboxProps = $props();
 </script>
 
 <label
@@ -9,7 +25,7 @@
 	class:opacity-70={disabled}
 >
 	<span>{label}</span>
-	<input class="sr-only" type="checkbox" bind:checked {disabled} />
+	<input class="sr-only" type="checkbox" bind:checked {disabled} {...rest} />
 
 	<span
 		aria-hidden="true"

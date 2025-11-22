@@ -1,11 +1,13 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import type { HTMLButtonAttributes } from 'svelte/elements';
 
-	type Props = {
+	type ButtonProps = Omit<HTMLButtonAttributes, 'children'> & {
+		label?: string;
 		children: Snippet<[]>;
 	};
 
-	let { children, ...rest }: Props = $props();
+	let { children, ...rest }: ButtonProps = $props();
 </script>
 
 <button
