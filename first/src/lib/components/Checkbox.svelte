@@ -13,7 +13,7 @@
 	let {
 		label = 'All pages',
 		checked = $bindable(false),
-		disabled = false,
+		disabled = $bindable(false),
 		...rest
 	}: CheckboxProps = $props();
 </script>
