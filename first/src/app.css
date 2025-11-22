@@ -1,0 +1,15 @@
+@import 'tailwindcss';
+
+@layer base {
+	:global(body) {
+		font-family:
+			'Montserrat',
+			ui-sans-serif,
+			system-ui,
+			-apple-system,
+			BlinkMacSystemFont,
+			'Segoe UI',
+			sans-serif;
+		font-weight: 200;
+	}
+}
