@@ -1,7 +1,0 @@
-@import 'tailwindcss';
-
-@layer base {
-	:global(body) {
-		font-family: 'Montserrat', sans-serif;
-	}
-}
